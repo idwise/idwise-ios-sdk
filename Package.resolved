@@ -1,13 +1,22 @@
 {
-  "originHash" : "94d53d8e93d156dc29bd8d079f1d1731ed9849c15334d0bb3335431604ac2bfb",
+  "originHash" : "5f32dab47ec41f640ea1ccdbe82766210c0001dc7128cc99cf312b283579f8f1",
   "pins" : [
+    {
+      "identity" : "fingerprintjs-pro-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/fingerprintjs/fingerprintjs-pro-ios.git",
+      "state" : {
+        "revision" : "a215a318a897ef94986a4f43c37e4db355e9f4a6",
+        "version" : "2.17.2"
+      }
+    },
     {
       "identity" : "openssl",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/krzyzanowskim/OpenSSL.git",
       "state" : {
-        "revision" : "7405324f9b1a64a79e5fa3660d2eda901d1337f2",
-        "version" : "3.3.1000"
+        "revision" : "fdc9231384f37f053dffe058fd6dfc6c5072dae5",
+        "version" : "3.6.2000"
       }
     }
   ],

@@ -6,12 +6,10 @@
 import PackageDescription
 
 let checksumForShield = "595b5e630c5c78b0a3f740b30a0039bc3444749ae95ce5cabd9bf82f05441b31"
-let checksumForFP = "6c09a037218dc8ac10233d334de4dcdc4832fbf5f057c60ee8932d30d551190f"
-let checksumForIDWise = "c46306e307fbd41a1ed4c4e718ea660a33eb36def686c238c3c768a01e606cd5"
+let checksumForIDWise = "59e412c7ab5b6964963a3742f6b3523cc864fbef1a584790e59ecb23089e6f8c"
 
 let shieldVersion = "1-5-57"
-let fpVersion = "2.13.0"
-let idwiseSDKVersion = "7.2.0"
+let idwiseSDKVersion = "7.2.2"
 
 let package = Package(
     name: "IDWise",
@@ -24,18 +22,14 @@ let package = Package(
             targets: ["IDWiseTarget"])
     ],
     dependencies: [
-        .package(url: "https://github.com/krzyzanowskim/OpenSSL.git", exact: "3.3.1000")
+        .package(url: "https://github.com/krzyzanowskim/OpenSSL.git", exact: "3.6.2000"),
+        .package(url: "https://github.com/fingerprintjs/fingerprintjs-pro-ios.git", "2.12.0"..<"3.0.0")
     ],
     targets: [
         .binaryTarget(
             name: "ShieldFraud",
             url: "https://s3.amazonaws.com/cashshield-sdk/shield-ptr-ios-swift-\(shieldVersion).zip",
             checksum: checksumForShield
-        ),
-        .binaryTarget(
-            name: "FingerprintPro",
-            url: "https://fpjs-public.s3.amazonaws.com/ios/\(fpVersion)/FingerprintPro-\(fpVersion)-\(checksumForFP).xcframework.zip",
-            checksum: checksumForFP
         ),
         .binaryTarget(
             name: "IDWiseSDK",
@@ -48,8 +42,8 @@ let package = Package(
             name: "IDWiseTarget",
             dependencies: [
                 "IDWiseSDK",
-                "FingerprintPro",
                 "ShieldFraud",
+                .product(name: "FingerprintPro", package: "fingerprintjs-pro-ios"),
                 .product(name: "OpenSSL", package: "OpenSSL")
             ],
             path: "Sources/IDWiseTarget"
