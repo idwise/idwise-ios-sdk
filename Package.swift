@@ -6,10 +6,10 @@
 import PackageDescription
 
 let checksumForShield = "595b5e630c5c78b0a3f740b30a0039bc3444749ae95ce5cabd9bf82f05441b31"
-let checksumForIDWise = "9f8f82872dada650339f59aa83aa32acb0af3fa4e44e4f441bff82b82b2e6df2"
+let checksumForIDWise = "dd4030109b8a589c3abfe81bd3c229c34de9f65baaeb38adfe79ef07fefd9460"
 
 let shieldVersion = "1-5-57"
-let idwiseSDKVersion = "7.2.3"
+let idwiseSDKVersion = "7.2.4"
 
 let package = Package(
     name: "IDWise",
